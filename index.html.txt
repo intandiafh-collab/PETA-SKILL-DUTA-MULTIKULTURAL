@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Skill Duta Multikultural: Level Up!</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --accent: #8b2635;
+      --accent-hover: #6e1c28;
+      --border: #e5dfd5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .audio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type="range"] {
+      width: 90px;
+      accent-color: var(--accent);
+    }
+
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 20px auto 40px;
+      padding: 0 14px;
+    }
+
+    .form-frame {
+      width: 100%;
+      min-height: 82vh;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header class="audio-bar">
+    <div class="brand">Peta Skill Duta Multikultural — Backsound Opsional</div>
+    <div class="controls">
+      <button id="toggleAudioBtn" type="button" aria-pressed="false">▶ Putar Musik</button>
+      <label for="volumeSlider">
+        Volume
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.35" />
+      </label>
+      <span id="audioStatus" class="status">Musik mati</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ganti src dengan URL embed penuh .../viewform?embedded=true jika forms.gle tidak tampil -->
+    <iframe
+      id="gFormFrame"
+      class="form-frame"
+      src="https://forms.gle/supK3h4bXpBdtGeQ8"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      loading="lazy"
+      title="Formulir Peta Skill Duta Multikultural"
+    >
+      Memuat formulir…
+    </iframe>
+  </main>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="backsound.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    (function () {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("toggleAudioBtn");
+      const slider = document.getElementById("volumeSlider");
+      const status = document.getElementById("audioStatus");
+
+      audio.volume = parseFloat(slider.value);
+
+      btn.addEventListener("click", async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            btn.textContent = "⏸ Jeda Musik";
+            btn.setAttribute("aria-pressed", "true");
+            status.textContent = "Sedang diputar";
+          } catch (err) {
+            status.textContent = "Gagal memutar audio (cek file backsound.mp3)";
+          }
+        } else {
+          audio.pause();
+          btn.textContent = "▶ Putar Musik";
+          btn.setAttribute("aria-pressed", "false");
+          status.textContent = "Dijeda";
+        }
+      });
+
+      slider.addEventListener("input", () => {
+        audio.volume = parseFloat(slider.value);
+      });
+    })();
+  </script>
+</body>
+</html>
