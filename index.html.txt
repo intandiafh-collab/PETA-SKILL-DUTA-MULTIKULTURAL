@@ -114,11 +114,10 @@
   </header>
 
   <main class="container">
-    <!-- Ganti src dengan URL embed penuh .../viewform?embedded=true jika forms.gle tidak tampil -->
     <iframe
       id="gFormFrame"
       class="form-frame"
-      src="https://forms.gle/supK3h4bXpBdtGeQ8"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSdeRimxYOUh71IZ6puZMPEL-DjWwyjJS5-VgxHM_jOns7ipTQ/viewform?embedded=true"
       frameborder="0"
       marginheight="0"
       marginwidth="0"
